@@ -6,7 +6,7 @@ import kotlin.test.assertEquals
 class SharedLogicAndroidHostTest {
 
     @Test
-    fun example() {
-        assertEquals(3, 1 + 2)
+    fun formatsGreeting() {
+        assertEquals("Hello, Beerings!", sayHello("Beerings"))
     }
 }

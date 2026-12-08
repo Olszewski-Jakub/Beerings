@@ -1,35 +1,22 @@
-This is a Kotlin Multiplatform project targeting Android, iOS.
+# Beerings
 
-* [/iosApp](./iosApp/iosApp) contains an iOS application. Even if you’re sharing your UI with Compose Multiplatform,
-  you need this entry point for your iOS app. This is also where you should add SwiftUI code for your project.
+Beerings is a privacy-first Android and iOS app in development. Its compass will point toward the nearest confirmed-open pub, and its visited collection will stay on the device. Distances will be straight-line geographical distances.
 
-* [/sharedLogic](./sharedLogic/src) is for the code that will be shared between app targets in the project.
-  The most important subfolder is [commonMain](./sharedLogic/src/commonMain/kotlin). If preferred, you
-  can add code to the platform-specific folders here too.
+## Project structure
 
-* [/sharedUI](./sharedUI/src) is for code that will be shared across your Compose Multiplatform applications.
-  It contains several subfolders:
-  - [commonMain](./sharedUI/src/commonMain/kotlin) is for code that’s common for all targets.
-  - Other folders are for Kotlin code that will be compiled for only the platform indicated in the folder name.
-    For example, if you want to use Apple’s CoreCrypto for the iOS part of your Kotlin app,
-    the [iosMain](./sharedUI/src/iosMain/kotlin) folder would be the right place for such calls.
-    Similarly, if you want to edit the Desktop (JVM) specific part, the [jvmMain](./sharedUI/src/jvmMain/kotlin)
-    folder is the appropriate location.
+| Path | Responsibility |
+| --- | --- |
+| `androidApp` | Android application, process startup, lifecycle and native integrations |
+| `iosApp` | Native SwiftUI application and Xcode integration |
+| `sharedLogic` | Kotlin Multiplatform logic for Android, iOS device and Apple Silicon simulator |
+| `sharedUI` | Android-facing Compose and Material 3 UI |
+| `gradle/libs.versions.toml` | Gradle dependency and plugin versions |
+| `docs` | Architecture, development, data-provider, testing and decision records |
 
-### Running the apps
+## Status
 
-Use the run configurations provided by the run widget in your IDE's toolbar. You can also use these commands and options:
+Phase 1 configures the shared toolchain, application dependency injection, HTTP infrastructure and Room tooling, while retaining the wizard screens. See [development](docs/development.md) to build locally and [testing](docs/testing.md) for verification commands.
 
-- Android app: `./gradlew :androidApp:assembleDebug`
-- iOS app: open the [/iosApp](./iosApp) directory in Xcode and run it from there.
+The next increment adds shared pub models, geometry, discovery contracts, a fake provider and Room visit persistence. Later phases add the Compass and Visited screens with Control state, foreground location and heading, live discovery, and release verification.
 
-### Running tests
-
-Use the run button in your IDE's editor gutter, or run tests using Gradle tasks:
-
-- Android tests: `./gradlew :sharedUI:testAndroidHostTest :sharedLogic:testAndroidHostTest`
-- iOS tests: `./gradlew :sharedLogic:iosSimulatorArm64Test`
-
----
-
-Learn more about [Kotlin Multiplatform](https://www.jetbrains.com/help/kotlin-multiplatform-dev/get-started.html)…
+See [AGENTS.md](AGENTS.md) for repository conventions.
